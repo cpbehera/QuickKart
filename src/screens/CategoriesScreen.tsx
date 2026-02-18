@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
 
 interface Category {
   id: string;
@@ -33,6 +34,7 @@ interface Product {
   discount?: number;
   image: string;
   category: string;
+  rating?: number;
 }
 
 const products: Product[] = [
@@ -42,6 +44,7 @@ const products: Product[] = [
     price: 59999,
     oldPrice: 69999,
     discount: 14,
+    rating: 4.3,
     image: 'https://m.media-amazon.com/images/I/61bK6PMOC3L._SL1500_.jpg',
     category: '1',
   },
@@ -49,6 +52,7 @@ const products: Product[] = [
     id: '2',
     name: 'Samsung Galaxy',
     price: 49999,
+    rating: 4,
     image: 'https://m.media-amazon.com/images/I/61VfL-aiToL._SL1500_.jpg',
     category: '1',
   },
@@ -56,6 +60,7 @@ const products: Product[] = [
     id: '3',
     name: 'Men Shirt',
     price: 999,
+    rating: 3.3,
     image: 'https://m.media-amazon.com/images/I/61L1ItFgFHL._UX679_.jpg',
     category: '2',
   },
@@ -63,6 +68,7 @@ const products: Product[] = [
 
 
 const CategoriesScreen = () => {
+  const navigation = useNavigation<any>();
   const [selected, setSelected] = useState('1');
   const filteredProducts = products.filter(
     (item) => item.category === selected
@@ -99,7 +105,13 @@ const CategoriesScreen = () => {
           numColumns={2}
           showsVerticalScrollIndicator={false}
           renderItem={({ item }) => (
-            <View style={styles.productCard}>
+            <TouchableOpacity
+              style={styles.productCard}
+              onPress={() =>
+                navigation.getParent()?.navigate('ProductDetail', {
+                  product: item,
+                })
+              }>
               {item.discount && (
                 <View style={styles.discountBadge}>
                   <Text style={styles.discountText}>
@@ -120,7 +132,7 @@ const CategoriesScreen = () => {
                   </Text>
                 )}
               </View>
-            </View>
+            </TouchableOpacity>
           )}
         />
       </View>
